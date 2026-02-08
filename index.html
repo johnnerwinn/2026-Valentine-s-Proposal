@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>May I be your Valentine? ❤️</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+            --bg: #fff0f3;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: var(--bg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background Animation */
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.2);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Card Styling */
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .emoji-container {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        img { width: 100%; height: 100%; object-fit: contain; }
+
+        h1 { 
+            color: #c9184a; 
+            font-size: 1.8rem; 
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            width: 200px;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            z-index: 1;
+        }
+
+        #noBtn {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="valentineMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="card">
+        <div class="emoji-container">
+            <img id="displayEmoji" src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Two%20Hearts.png" alt="Emoji">
+        </div>
+        <h1 id="question">May I be your Valentine? ❤️</h1>
+        <div class="btn-group">
+            <button id="yesBtn">Yes, I'd love to!</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const emoji = document.getElementById('displayEmoji');
+        const heartsBg = document.getElementById('heartsBg');
+        const music = document.getElementById('valentineMusic');
+
+        let yesScale = 1;
+        let noClickCount = 0;
+
+        const emojiList = [
+            "https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Pleading%20Face.png",
+            "https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Crying%20Face.png",
+            "https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Loudly%20Crying%20Face.png",
+            "https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Broken%20Heart.png"
+        ];
+
+        const phrases = [
+            "Please, baby 🥺", "Are you sure? 🥺", "Really sure??", "Please baby? ❤️", 
+            "Don't do this to me...", "I'm gonna cry...", "You're breaking my heart, love! 🥺", "Please, baby 🥺", "Please, mahal ko 🥺", "I promise this will be fun 🥺", "please? 🥺"
+        ];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heartsBg.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 500);
+
+        noBtn.addEventListener('click', () => {
+            yesScale += 0.4;
+            yesBtn.style.transform = `scale(${yesScale})`;
+            if (noClickCount < phrases.length) {
+                noBtn.innerText = phrases[noClickCount];
+            }
+            emoji.src = emojiList[noClickCount % emojiList.length];
+            noClickCount++;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Yey!!! I'm so happy you said yes, baby! I love you so much! ❤️✨";
+            emoji.src = "https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Face%20Blowing%20a%20Kiss.png";
+            noBtn.style.display = 'none';
+            yesBtn.style.transform = 'scale(1.2)';
+            
+            // PLAY MUSIC
+            music.play();
+            
+            for(let i=0; i<20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        });
+    </script>
+</body>
+</html>
